@@ -13,13 +13,26 @@
     <header>
       <div class="main-container">
         <div class="nav">
+          <div class="scroll-progress"></div>
           <div class="nav-inner">
             <div class="logo">
-              <a href="/"><span> Irfan </span> Ramadhan</a>
+              <a href="#hero"> Irfan  Ramadhan</a>
             </div>
-            <nav>
+            <button
+              class="hamburger"
+              type="button"
+              aria-label="Toggle navigation"
+              aria-expanded="false"
+              aria-controls="main-nav"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+            <nav id="main-nav">
               <ul>
                 <li><a href="#services">Service</a></li>
+                <li><a href="#projects">Projects</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li>
@@ -30,6 +43,7 @@
               </ul>
             </nav>
           </div>
+          <div class="nav-overlay" aria-hidden="true"></div>
         </div>
         <section id="hero">
           <div class="hero-left">
@@ -123,6 +137,82 @@
               pemrosesan data.
             </p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="main-container projects">
+        <h3 class="pre-title">Featured Work</h3>
+        <h1 class="section-title projects-title">Projects & Experiments</h1>
+        <p class="projects-subtitle">
+          Beberapa proyek yang merepresentasikan minat saya di bidang web, UI,
+          dan pemrograman.
+        </p>
+
+        <div class="project-filter" aria-label="Project filters">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="web" type="button">Web</button>
+          <button class="filter-btn" data-filter="uiux" type="button">UI/UX</button>
+          <button class="filter-btn" data-filter="cpp" type="button">C++</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card" data-category="web">
+            <h4>Smart Campus Portal</h4>
+            <p>
+              Portal akademik sederhana untuk manajemen jadwal, tugas, dan
+              reminder mahasiswa.
+            </p>
+            <div class="project-stack">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+            <a href="#hero">View Details</a>
+          </article>
+
+          <article class="project-card" data-category="uiux">
+            <h4>Mobile Learning App UI</h4>
+            <p>
+              Desain antarmuka aplikasi belajar interaktif dengan fokus pada
+              alur pengguna yang efisien.
+            </p>
+            <div class="project-stack">
+              <span>Figma</span>
+              <span>Canva</span>
+              <span>Wireframe</span>
+            </div>
+            <a href="#hero">View Details</a>
+          </article>
+
+          <article class="project-card" data-category="cpp">
+            <h4>Data Structure Visualizer</h4>
+            <p>
+              Program visualisasi queue dan stack untuk membantu memahami konsep
+              struktur data dasar.
+            </p>
+            <div class="project-stack">
+              <span>C++</span>
+              <span>OOP</span>
+              <span>Algorithm</span>
+            </div>
+            <a href="#hero">View Details</a>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <h4>Portfolio Dashboard</h4>
+            <p>
+              Dashboard personal untuk menampilkan perkembangan skill dan daftar
+              target belajar mingguan.
+            </p>
+            <div class="project-stack">
+              <span>React</span>
+              <span>Chart</span>
+              <span>API</span>
+            </div>
+            <a href="#hero">View Details</a>
+          </article>
         </div>
       </div>
     </section>
@@ -244,5 +334,7 @@
         <p>Made by M. Irfan R.</p>
       </section>
     </footer>
+    <button class="back-to-top" type="button" aria-label="Back to top">Top</button>
+    <script src="./script.js"></script>
   </body>
 </html>
