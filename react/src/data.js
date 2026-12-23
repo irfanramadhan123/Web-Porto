@@ -1,6 +1,6 @@
 // Semua isi portofolio ada di sini. Ubah atau tambah data tanpa menyentuh komponen.
 // Gambar disimpan di public/images, ditulis tanpa ".webp".
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env?.BASE_URL ?? "./";
 export const image = (name) => `${base}images/${name}.webp`;
 export const resumeUrl = `${base}resume.pdf`;
 
