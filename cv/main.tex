@@ -1,0 +1,92 @@
+% CV Muhammad Irfan Ramadhan
+% Setiap push ke branch main, GitHub mengubah file ini menjadi PDF
+% dan memasangnya di tombol "Lihat Resume" di website.
+% Repo ini publik: jangan menulis nomor HP atau alamat rumah, termasuk di komentar.
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,left=36pt,right=36pt,top=32pt,bottom=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdftitle={CV Muhammad Irfan Ramadhan},pdfauthor={Muhammad Irfan Ramadhan}]{hyperref}
+
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{muted}{HTML}{555555}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\AtBeginDocument{\fontsize{9.6}{12.6}\selectfont}
+
+\newcommand{\cvsection}[1]{%
+  \vspace{7pt}{\fontsize{12}{14}\selectfont\bfseries #1\strut}\par
+  \hrule height 0.6pt\vspace{6pt}}
+
+% \entry{Nama}{Lokasi}{Periode}{Peran}{Deskripsi}
+\newcommand{\entry}[5]{%
+  \textbf{#1} {\color{muted}- #2}\hfill #3\par
+  \textit{#4}\par
+  \if\relax\detokenize{#5}\relax\else{\color{muted}#5\par}\fi
+  \vspace{5pt}}
+
+\newcommand{\pemisah}{\enspace\textbar\enspace}
+
+\begin{document}
+
+% Kiri: nama dan ringkasan. Kanan: pas foto (ganti file foto.jpg untuk memperbarui).
+\begin{minipage}[c]{\dimexpr\textwidth-84pt\relax}
+{\fontsize{18}{22}\selectfont\bfseries MUHAMMAD IRFAN RAMADHAN}\par
+\vspace{4pt}
+{\color{muted}\href{mailto:muhammad.124140159@student.itera.ac.id}{muhammad.124140159@student.itera.ac.id}\pemisah
+\href{https://github.com/irfanramadhan123}{github.com/irfanramadhan123}\pemisah
+\href{https://www.instagram.com/irfanrmdan}{instagram.com/irfanrmdan}}\par
+\vspace{6pt}
+Mahasiswa S1 Teknik Informatika Institut Teknologi Sumatera angkatan 2024. Antusias mempelajari
+pengembangan sistem, teknologi informasi, dan tren inovasi terkini, serta cepat beradaptasi di
+lingkungan baru.\par
+\end{minipage}\hfill
+\begin{minipage}[c]{66pt}
+\includegraphics[width=66pt]{foto.jpg}
+\end{minipage}\par
+
+\cvsection{Pendidikan}
+\entry{Institut Teknologi Sumatera}{Lampung Selatan, Lampung}{Agu 2024 - Sekarang}{S1 Teknik Informatika, IPK 3.80/4.00}{}
+\entry{MAN 1 Metro}{Metro, Lampung}{Agu 2021 - Jun 2024}{Jurusan MIPA}{}
+
+\cvsection{Pengalaman Organisasi dan Akademik}
+\entry{Himpunan Mahasiswa Informatika (HMIF) ITERA}{Lampung Selatan}{Feb 2026 - Sekarang}{Staff Departemen Eksternal, Divisi Ekstra Kampus}
+{Menjadi delegasi HMIF ITERA dan menjalin hubungan dengan organisasi serta himpunan lain.}
+\entry{Pusat Tahap Persiapan Bersama ITERA}{Lampung Selatan}{2026}{Asisten Praktikum Pengenalan Komputasi}
+{Bertugas sebagai asisten praktikum pada Semester Genap 2025/2026.}
+\entry{Purna Paskibraka Indonesia}{Kota Metro, Lampung}{2022 - Sekarang}{Anggota}
+{Bertugas sebagai Paskibraka Kota Metro pada Maret sampai Agustus 2022.}
+
+\cvsection{Pengalaman Kepanitiaan}
+\entry{Informatics Festival 2026}{ITERA}{Agu 2026}{Staff Divisi Acara, Sub Divisi Manajemen Lomba}
+{Berperan dalam pengelolaan perlombaan.}
+\entry{Program Pengenalan Lingkungan Kampus (PPLK) 2026}{ITERA}{Jul 2026}{Staff Divisi Implementasi Teknologi, Sub Divisi Content Research}
+{Melakukan riset, pengumpulan, dan validasi data untuk konten website PPLK 2026.}
+\entry{Web3 Goes to ITERA}{ITERA}{2026}{Staff Divisi Operasional}
+{Mengelola kebutuhan operasional agar rangkaian acara berjalan dengan baik.}
+\entry{Informatics Festival 2025}{ITERA}{Apr 2025}{Staff Divisi Fundraising, Sub Divisi Dana Usaha}
+{Membantu memenuhi kebutuhan pendanaan acara melalui kegiatan dana usaha.}
+\entry{Informatics Goes to TPB}{ITERA}{2025}{Staff Divisi Acara}{}
+\entry{Hijau Bergelora}{ITERA}{2025}{Staff Divisi Acara}{}
+
+\cvsection{Proyek}
+\entry{Uangku}{\href{https://github.com/irfanramadhan123/Pencatatan_Keuangan}{github.com/irfanramadhan123/Pencatatan\_Keuangan}}{}{React, Express, PostgreSQL}
+{Aplikasi pencatatan keuangan pribadi dengan grafik interaktif, anggaran, dan target tabungan.}
+\entry{Pippiyy}{\href{https://github.com/irfanramadhan123/pippiyy}{github.com/irfanramadhan123/pippiyy}}{}{Next.js, React}
+{Kado ulang tahun digital dengan amplop interaktif, dinding polaroid, dan musik latar.}
+
+\cvsection{Keahlian}
+\begin{itemize}[leftmargin=10pt,label=\textbullet,topsep=0pt,itemsep=1pt]
+  \item \textbf{Pemrograman dan web:} C++, Python, HTML, CSS, React JS
+  \item \textbf{Desain:} Figma, Canva
+  \item \textbf{Soft skill:} Kerja sama tim, berpikir analitis dan kritis, cepat beradaptasi
+\end{itemize}
+
+\end{document}

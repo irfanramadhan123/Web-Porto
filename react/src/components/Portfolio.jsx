@@ -1,0 +1,91 @@
+import { useEffect, useRef, useState } from "react";
+import { image, works } from "../data.js";
+import { calm } from "../utils.js";
+import Icon from "./Icon.jsx";
+import Polaroids from "./Polaroids.jsx";
+import Reveal from "./Reveal.jsx";
+
+const names = Object.keys(works);
+
+function Tabs({ tab, onTab }) {
+  const buttons = useRef({});
+  const switchByKey = (event) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    const next = names[(names.indexOf(tab) + step + names.length) % names.length];
+    onTab(next);
+    buttons.current[next].focus();
+  };
+  return (
+    <Reveal className="tabs" role="tablist" aria-label="Jenis karya" onKeyDown={switchByKey}>
+      {names.map((name) => (
+        <button
+          key={name}
+          ref={(element) => { buttons.current[name] = element; }}
+          type="button"
+          role="tab"
+          aria-selected={name === tab}
+          tabIndex={name === tab ? 0 : -1}
+          onClick={() => onTab(name)}
+        >
+          {name}
+        </button>
+      ))}
+    </Reveal>
+  );
+}
+
+function Carousel({ items, label, onOpenPhoto }) {
+  const track = useRef(null);
+  const [edge, setEdge] = useState({ start: true, end: true });
+
+  const checkEdge = () => {
+    const { scrollLeft, scrollWidth, clientWidth } = track.current;
+    const start = scrollLeft < 8;
+    const end = scrollLeft > scrollWidth - clientWidth - 8;
+    setEdge((old) => (old.start === start && old.end === end ? old : { start, end }));
+  };
+  useEffect(() => {
+    checkEdge();
+    window.addEventListener("resize", checkEdge);
+    return () => window.removeEventListener("resize", checkEdge);
+  }, []);
+
+  const slide = (left) => track.current.scrollBy({ left, behavior: calm ? "auto" : "smooth" });
+  const open = (index) => onOpenPhoto({ items, index, thumbs: [...track.current.querySelectorAll(".shot img")] });
+
+  return (
+    <div className="carousel" role="tabpanel" aria-label={label}>
+      <button className="arrow prev" type="button" aria-label="Geser ke kiri" hidden={edge.start} onClick={() => slide(-370)}><Icon name="left" /></button>
+      <div className="track" tabIndex={0} ref={track} onScroll={checkEdge}>
+        {items.map((work, index) => (
+          <article className="work" key={work.title} style={{ animationDelay: `${index * 70}ms` }}>
+            <button className="shot" type="button" aria-label={`Perbesar gambar ${work.title}`} onClick={() => open(index)}>
+              <img src={image(work.img)} alt="" />
+            </button>
+            <div>
+              <span className="year">{work.meta}</span>
+              <h3>{work.title}</h3>
+              <p>{work.text}</p>
+              {work.url && <a href={work.url} target="_blank" rel="noopener">Lihat di GitHub</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+      <button className="arrow next" type="button" aria-label="Geser ke kanan" hidden={edge.end} onClick={() => slide(370)}><Icon name="right" /></button>
+    </div>
+  );
+}
+
+export default function Portfolio({ tab, onTab, onOpenPhoto }) {
+  return (
+    <section id="portfolio">
+      <div className="wrap">
+        <Reveal as="h2" className="big-title">Portfolio</Reveal>
+        <Tabs tab={tab} onTab={onTab} />
+        <Carousel key={tab} items={works[tab]} label={tab} onOpenPhoto={onOpenPhoto} />
+      </div>
+      <Polaroids onOpenPhoto={onOpenPhoto} />
+    </section>
+  );
+}

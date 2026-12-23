@@ -1,0 +1,14 @@
+# Hasil sampingan LaTeX. PDF dibuat otomatis oleh GitHub.
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+resume.pdf

@@ -1,0 +1,72 @@
+name: Build CV dan website
+
+# Jalan otomatis setiap CV atau website berubah di branch main.
+# Bisa juga dijalankan manual lewat tab Actions > Run workflow.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cv/**"
+      - "react/**"
+      - ".github/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cari file utama CV
+        id: cv
+        run: bash .github/scripts/cari-cv.sh
+
+      - name: Ubah LaTeX menjadi PDF
+        if: steps.cv.outputs.ada == 'true'
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: ${{ steps.cv.outputs.folder }}
+          root_file: ${{ steps.cv.outputs.file }}
+          args: ${{ steps.cv.outputs.mesin }} -jobname=resume -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - name: Pasang PDF ke website
+        if: steps.cv.outputs.ada == 'true'
+        env:
+          FOLDER: ${{ steps.cv.outputs.folder }}
+        run: cp "$FOLDER/resume.pdf" react/public/resume.pdf
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: react/package-lock.json
+
+      - name: Build website
+        working-directory: react
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: react/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
