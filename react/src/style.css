@@ -152,6 +152,7 @@ body.light .nav { background: rgba(255, 255, 255, 0.88); color: #0f2540; border-
 @keyframes pop { from { opacity: 0; transform: translateY(24px); } }
 .work .shot { padding: 0; border: 0; background: #dfe9f0; cursor: zoom-in; overflow: hidden; }
 .work img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 0.4s; }
+.work .soon { display: grid; place-items: center; aspect-ratio: 16 / 10; background: linear-gradient(150deg, #0f7a7e, #0b4a5c); color: #fff; font: 700 1.6rem/1 "Space Grotesk", sans-serif; }
 .work .shot:hover img { transform: scale(1.05); }
 .work div { padding: 1.2rem 1.3rem 1.4rem; }
 .work h3 { font-size: 1.2rem; margin: 0.2rem 0; }

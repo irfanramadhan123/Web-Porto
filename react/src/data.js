@@ -34,7 +34,8 @@ export const works = {
     { img: "kegiatan/infest-2026", title: "Informatics Festival 2026", meta: "2026, Sub Divisi Manajemen Lomba", text: "Berperan dalam pengelolaan perlombaan sebagai Staff Divisi Acara." },
     { img: "kegiatan/infest-2025", title: "Informatics Festival 2025", meta: "2025, Sub Divisi Dana Usaha", text: "Membantu memenuhi kebutuhan pendanaan acara melalui kegiatan dana usaha." },
     { img: "kegiatan/igttpb", title: "Informatics Goes to TPB", meta: "2025, Divisi Acara", text: "Terlibat dalam penyelenggaraan acara sebagai bagian dari Divisi Acara." },
-    { img: "kegiatan/hijau-bergelora", title: "Hijau Bergelora", meta: "2025, Divisi Acara", text: "Terlibat dalam penyelenggaraan acara sebagai bagian dari Divisi Acara." },
+    // Belum ada foto. Setelah ada, tambahkan img: "kegiatan/nama-file"
+    { title: "Hijau Bergelora", meta: "2025, Divisi Acara", text: "Terlibat dalam penyelenggaraan acara sebagai bagian dari Divisi Acara." },
   ],
   Sertifikat: [
     { img: "sertifikat/asprak-pk", title: "Asisten Praktikum Pengenalan Komputasi", meta: "2026", text: "Pusat Tahap Persiapan Bersama ITERA, Semester Genap 2025/2026." },

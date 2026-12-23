@@ -7,7 +7,7 @@ function Folder({ name, items, onOpen }) {
   return (
     <Reveal as="button" type="button" className="folder" aria-label={`Buka ${name}, ${items.length} item`} onClick={onOpen}>
       <span className="back" />
-      {items.slice(0, 3).map((item) => <img key={item.img} src={image(item.img)} alt="" />)}
+      {items.filter((item) => item.img).slice(0, 3).map((item) => <img key={item.img} src={image(item.img)} alt="" />)}
       <span className="front"><strong>{items.length}</strong>{name}</span>
     </Reveal>
   );

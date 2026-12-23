@@ -52,7 +52,9 @@ function Carousel({ items, label, onOpenPhoto }) {
   }, []);
 
   const slide = (left) => track.current.scrollBy({ left, behavior: calm ? "auto" : "smooth" });
-  const open = (index) => onOpenPhoto({ items, index, thumbs: [...track.current.querySelectorAll(".shot img")] });
+  // Karya tanpa foto menampilkan "Coming soon" dan tidak ikut di penampil foto
+  const photos = items.filter((work) => work.img);
+  const open = (work) => onOpenPhoto({ items: photos, index: photos.indexOf(work), thumbs: [...track.current.querySelectorAll(".shot img")] });
 
   return (
     <div className="carousel" role="tabpanel" aria-label={label}>
@@ -60,9 +62,13 @@ function Carousel({ items, label, onOpenPhoto }) {
       <div className="track" tabIndex={0} ref={track} onScroll={checkEdge}>
         {items.map((work, index) => (
           <article className="work" key={work.title} style={{ animationDelay: `${index * 70}ms` }}>
-            <button className="shot" type="button" aria-label={`Perbesar gambar ${work.title}`} onClick={() => open(index)}>
-              <img src={image(work.img)} alt="" />
-            </button>
+            {work.img ? (
+              <button className="shot" type="button" aria-label={`Perbesar gambar ${work.title}`} onClick={() => open(work)}>
+                <img src={image(work.img)} alt="" />
+              </button>
+            ) : (
+              <div className="soon">Coming soon</div>
+            )}
             <div>
               <span className="year">{work.meta}</span>
               <h3>{work.title}</h3>
