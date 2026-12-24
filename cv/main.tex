@@ -19,18 +19,18 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\AtBeginDocument{\fontsize{9.6}{12.6}\selectfont}
+\AtBeginDocument{\fontsize{9.5}{12.1}\selectfont}
 
 \newcommand{\cvsection}[1]{%
-  \vspace{7pt}{\fontsize{12}{14}\selectfont\bfseries #1\strut}\par
-  \hrule height 0.6pt\vspace{6pt}}
+  \vspace{5pt}{\fontsize{12}{14}\selectfont\bfseries #1\strut}\par
+  \hrule height 0.6pt\vspace{4.5pt}}
 
 % \entry{Nama}{Lokasi}{Periode}{Peran}{Deskripsi}
 \newcommand{\entry}[5]{%
   \textbf{#1} {\color{muted}- #2}\hfill #3\par
   \textit{#4}\par
   \if\relax\detokenize{#5}\relax\else{\color{muted}#5\par}\fi
-  \vspace{5pt}}
+  \vspace{3.2pt}}
 
 \newcommand{\pemisah}{\enspace\textbar\enspace}
 
@@ -77,6 +77,10 @@ lingkungan baru.\par
 \entry{Hijau Bergelora}{ITERA}{2025}{Staff Divisi Acara}{}
 
 \cvsection{Proyek}
+\entry{Panel UMKM Way Huwi}{\href{https://kapita-selekta-mu.vercel.app}{kapita-selekta-mu.vercel.app}}{2026}{Proyek tim, Next.js dan PostgreSQL}
+{Direktori UMKM dan panel iuran desa. Membuat halaman publik, menata ulang panel admin, dan menyeragamkan desain.}
+\entry{BalamWiFi}{\href{https://balamwifi.my.id}{balamwifi.my.id}}{2026}{Proyek tim, Next.js, Express, dan Kotlin}
+{Direktori WiFi publik Bandar Lampung. Merapikan navbar HP, kartu dan detail tempat, serta halaman tes kecepatan.}
 \entry{Uangku}{\href{https://github.com/irfanramadhan123/Pencatatan_Keuangan}{github.com/irfanramadhan123/Pencatatan\_Keuangan}}{}{React, Express, PostgreSQL}
 {Aplikasi pencatatan keuangan pribadi dengan grafik interaktif, anggaran, dan target tabungan.}
 \entry{Pippiyy}{\href{https://github.com/irfanramadhan123/pippiyy}{github.com/irfanramadhan123/pippiyy}}{}{Next.js, React}
