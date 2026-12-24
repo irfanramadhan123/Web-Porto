@@ -25,7 +25,7 @@ Sitemap: ${site}sitemap.xml
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${site}</loc></url>
-  <url><loc>${site}proyek.html</loc></url>
+  <url><loc>${site}proyek</loc></url>
 </urlset>
 `;
 
@@ -44,7 +44,7 @@ ${skills.join(", ")}
 ## Tautan
 
 - [Website](${site}): Halaman utama portofolio
-- [Semua Proyek](${site}proyek.html): Daftar lengkap proyek
+- [Semua Proyek](${site}proyek): Daftar lengkap proyek
 - [CV](${site}resume.pdf): Resume dalam format PDF
 ${socials.map((item) => `- [${item.name}](${item.url})`).join("\n")}
 `;
@@ -102,7 +102,7 @@ const projectsHead = head
   .slice(0, head.indexOf("\n    <script"))
   .replaceAll(title, projectsTitle)
   .replaceAll(escape(about), escape(projectsAbout))
-  .replaceAll(`"${site}"`, `"${site}proyek.html"`)
+  .replaceAll(`"${site}"`, `"${site}proyek"`)
   .replace('content="profile"', 'content="website"');
 const projectsPlain = `<noscript>
       <h1>Semua Proyek</h1>

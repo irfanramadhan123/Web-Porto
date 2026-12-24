@@ -1,5 +1,5 @@
 // Isi awal portofolio, juga cadangan kalau database tidak bisa dihubungi.
-// Setelah database aktif, proyek dan pengalaman diubah lewat /admin.html.
+// Setelah database aktif, proyek dan pengalaman diubah lewat /admin.
 // Semua isi portofolio ada di sini. Ubah atau tambah data tanpa menyentuh komponen.
 // Gambar disimpan di public/images, ditulis tanpa ".webp".
 const base = import.meta.env?.BASE_URL ?? "./";
