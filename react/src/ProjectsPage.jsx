@@ -4,13 +4,11 @@ import Footer from "./components/Footer.jsx";
 import Icon from "./components/Icon.jsx";
 import Viewer from "./components/Viewer.jsx";
 import WorkCard, { albumOf } from "./components/WorkCard.jsx";
-import useContent from "./useContent.js";
 
 const all = "Semua";
 const techs = (work) => work.meta.split(",").map((tech) => tech.trim()).filter(Boolean);
 
-export default function ProjectsPage() {
-  const { content, settled } = useContent();
+export default function ProjectsPage({ content, settled }) {
   const projects = content.works.Proyek;
   // Filter dibuat otomatis dari teknologi yang dipakai minimal dua proyek
   const count = (tech) => projects.filter((work) => techs(work).includes(tech)).length;
@@ -24,7 +22,7 @@ export default function ProjectsPage() {
     <>
       <Contours />
       <main className="wrap projects">
-        <a className="back-home" href="./#portfolio"><Icon name="left" />Kembali ke beranda</a>
+        <a className="back-home" href="./#portfolio" data-page><Icon name="left" />Kembali ke beranda</a>
         <h1>Semua Proyek</h1>
         {settled && <>
         <p className="lead">{projects.length} proyek yang saya kerjakan sendiri maupun bersama tim.</p>

@@ -7,14 +7,17 @@ import Navbar from "./components/Navbar.jsx";
 import Portfolio from "./components/Portfolio.jsx";
 import Viewer from "./components/Viewer.jsx";
 import { sections } from "./data.js";
-import useContent from "./useContent.js";
 import useScroll from "./useScroll.js";
 
-export default function App() {
-  const [active, setActive] = useState(0);
-  const { content } = useContent();
+export default function App({ content, startAt }) {
+  const [active, setActive] = useState(() => Math.max(0, sections.findIndex(({ id }) => id === startAt)));
   const [tab, setTab] = useState("Proyek");
   const [album, setAlbum] = useState(null); // { items, index, thumbs }
+
+  // Mulai langsung di bagian tertentu, misalnya saat kembali dari halaman proyek
+  useEffect(() => {
+    if (startAt) document.getElementById(startAt)?.scrollIntoView({ behavior: "instant" });
+  }, []);
 
   useScroll(() => {
     let index = 0;
@@ -30,12 +33,6 @@ export default function App() {
   useEffect(() => {
     document.body.classList.toggle("light", light);
   }, [light]);
-
-  // Tautan seperti ./#portfolio dari halaman lain
-  useEffect(() => {
-    const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
-    if (target) target.scrollIntoView({ behavior: "instant" });
-  }, []);
 
   const openTab = (name) => {
     setTab(name);
