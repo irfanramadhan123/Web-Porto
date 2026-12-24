@@ -6,7 +6,7 @@ export default function WorkCard({ work, index, heading: Heading = "h3", onOpen 
     <article className="work" style={{ animationDelay: `${index * 70}ms` }}>
       {work.img ? (
         <button className="shot" type="button" aria-label={`Perbesar gambar ${work.title}`} onClick={() => onOpen(work)}>
-          <img src={image(work.img)} alt="" />
+          <img loading="lazy" width="960" height="600" src={image(work.img)} alt="" />
         </button>
       ) : (
         <div className="soon">Coming soon</div>

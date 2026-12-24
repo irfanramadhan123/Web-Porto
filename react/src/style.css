@@ -1,3 +1,7 @@
+/* Font disimpan sendiri supaya tidak menunggu server lain */
+@font-face { font-family: "Plus Jakarta Sans"; src: url("/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("/fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+
 :root {
   --bg: #070d1c;
   --text: #f2f6fb;
@@ -29,7 +33,7 @@ body {
 }
 h1, h2, h3, h4, .name, .hi { font-family: "Space Grotesk", sans-serif; line-height: 1.15; }
 a { color: inherit; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid #8b93ff; outline-offset: 3px; }
 section { position: relative; scroll-margin-top: 20px; }

@@ -28,7 +28,7 @@ export default function Polaroids({ onOpenPhoto }) {
           style={{ left: `${photo.x}%`, top: `${photo.y}%`, "--a": `${photo.angle}deg` }}
           onClick={() => open(index)}
         >
-          <span><img src={image(photo.img)} alt={photo.title} /></span>
+          <span><img loading="lazy" width="1000" height="750" src={image(photo.img)} alt={photo.title} /></span>
         </button>
       ))}
     </div>

@@ -43,7 +43,7 @@ export default function Portrait() {
 
   return (
     <div className="portrait" ref={portrait} onPointerMove={follow} onPointerLeave={() => { hovering.current = false; }}>
-      <img src={photo} alt="Foto Muhammad Irfan Ramadhan" />
+      <img width="460" height="460" src={photo} alt="Foto Muhammad Irfan Ramadhan" />
       <div className="lens" ref={lens} aria-hidden="true">
         <div className="lens-photo" style={{ "--photo": `url("${new URL(photo, document.baseURI).href}")` }}>
           <pre>{code}</pre>

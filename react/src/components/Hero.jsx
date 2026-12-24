@@ -6,8 +6,8 @@ import { calm, onFrame } from "../utils.js";
 function Photo({ name, alt }) {
   return (
     <picture>
-      <source media="(min-aspect-ratio: 1/1)" srcSet={image(`hero/bromo${name}`)} />
-      <img className="layer" src={image(`hero/bromo-hp${name}`)} alt={alt} fetchPriority="high" />
+      <source media="(min-aspect-ratio: 1/1)" width="2560" height="1707" srcSet={image(`hero/bromo${name}`)} />
+      <img className="layer" width="1536" height="2048" src={image(`hero/bromo-hp${name}`)} alt={alt} fetchPriority="high" />
     </picture>
   );
 }
