@@ -1,4 +1,4 @@
-import { education, experience, image, resumeUrl, skills, works } from "../data.js";
+import { image, resumeUrl, skills } from "../data.js";
 import Portrait from "./Portrait.jsx";
 import Reveal from "./Reveal.jsx";
 import Timeline from "./Timeline.jsx";
@@ -7,7 +7,7 @@ function Folder({ name, items, onOpen }) {
   return (
     <Reveal as="button" type="button" className="folder" aria-label={`Buka ${name}, ${items.length} item`} onClick={onOpen}>
       <span className="back" />
-      {items.filter((item) => item.img).slice(0, 3).map((item) => <img key={item.img} src={image(item.img)} alt="" />)}
+      {items.filter((item) => item.img).slice(0, 3).map((item) => <img key={item.id ?? item.title} src={image(item.img)} alt="" />)}
       <span className="front"><strong>{items.length}</strong>{name}</span>
     </Reveal>
   );
@@ -23,7 +23,8 @@ function Skills() {
   );
 }
 
-export default function About({ onOpenTab }) {
+export default function About({ content, onOpenTab }) {
+  const { education, experience, works } = content;
   return (
     <section id="about" className="wrap">
       <Reveal as="h2" className="big-title">About Me</Reveal>
@@ -42,8 +43,8 @@ export default function About({ onOpenTab }) {
       </div>
 
       <div className="timelines">
-        <Timeline title="Pendidikan" items={education} />
-        <Timeline title="Pengalaman" items={experience} />
+        {education.length > 0 && <Timeline title="Pendidikan" items={education} />}
+        {experience.length > 0 && <Timeline title="Pengalaman" items={experience} />}
       </div>
 
       <div className="folders">

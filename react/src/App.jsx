@@ -6,12 +6,14 @@ import Hero from "./components/Hero.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Portfolio from "./components/Portfolio.jsx";
 import Viewer from "./components/Viewer.jsx";
-import { sections, works } from "./data.js";
+import { sections } from "./data.js";
+import useContent from "./useContent.js";
 import useScroll from "./useScroll.js";
 
 export default function App() {
   const [active, setActive] = useState(0);
-  const [tab, setTab] = useState(Object.keys(works)[0]);
+  const { content } = useContent();
+  const [tab, setTab] = useState("Proyek");
   const [album, setAlbum] = useState(null); // { items, index, thumbs }
 
   useScroll(() => {
@@ -46,8 +48,8 @@ export default function App() {
       <Navbar active={active} />
       <Hero />
       <main>
-        <About onOpenTab={openTab} />
-        <Portfolio tab={tab} onTab={setTab} onOpenPhoto={setAlbum} />
+        <About content={content} onOpenTab={openTab} />
+        <Portfolio works={content.works} tab={tab} onTab={setTab} onOpenPhoto={setAlbum} />
       </main>
       <Footer />
       {album && <Viewer {...album} onClose={() => setAlbum(null)} />}

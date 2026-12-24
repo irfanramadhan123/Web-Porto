@@ -27,7 +27,7 @@ export default function Timeline({ title, items }) {
       <h3>{title}</h3>
       <ol className="timeline" ref={list}>
         {items.map((item, index) => (
-          <Reveal as="li" key={item.title} className={index < reached ? "on" : ""}>
+          <Reveal as="li" key={item.id ?? item.title} className={index < reached ? "on" : ""}>
             <img src={image(item.logo)} alt="" />
             <div>
               <span className="year">{item.year}</span>

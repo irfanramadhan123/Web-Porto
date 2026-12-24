@@ -1,0 +1,35 @@
+.admin { padding: 2.5rem 0 4rem; }
+.admin header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; }
+.admin header h1 { margin-right: auto; font-size: clamp(1.7rem, 5vw, 2.4rem); }
+.admin .btn { min-height: 44px; padding: 0.5rem 1.2rem; }
+.admin button:disabled { opacity: 0.5; cursor: default; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; }
+.login { display: grid; gap: 1.1rem; width: min(100%, 380px); margin: 12vh auto 0; padding: 1.8rem; }
+.admin input, .admin textarea { display: block; width: 100%; min-height: 46px; margin-top: 0.3rem; padding: 0.6rem 0.8rem; border: 1px solid #8a9bb0; border-radius: 0.6rem; background: #fff; color: var(--text); font: 500 1rem/1.5 "Plus Jakarta Sans", sans-serif; }
+.admin label { font-weight: 700; }
+.admin small, .hint, .rows span { color: var(--muted); font-weight: 500; }
+.problem { color: #b3261e; font-weight: 700; }
+.done { color: var(--accent); font-weight: 700; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 0.8rem; }
+.rows { display: grid; gap: 0.7rem; margin-top: 1rem; padding: 0; list-style: none; }
+.rows li { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 1rem; padding: 0.7rem; }
+.rows img, .rows .empty { width: 96px; height: 60px; border-radius: 0.5rem; }
+.rows img, .picture img { object-fit: contain; background: #e9eff4; }
+.admin .empty { display: grid; place-items: center; background: #e9eff4; font-size: 0.8rem; }
+.rows strong, .rows div > span { display: block; line-height: 1.4; }
+.admin .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.rows .actions button, .plain { min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--line); border-radius: 0.6rem; background: none; font-weight: 700; }
+.rows .actions button:hover:enabled { border-color: var(--accent); }
+.admin .danger { color: #b3261e; }
+.editor { width: min(640px, 100% - 1.5rem); max-height: calc(100dvh - 1.5rem); margin: auto; padding: 1.5rem; border: 0; border-radius: 1rem; background: var(--card); color: var(--text); overflow-y: auto; }
+.editor::backdrop { background: rgba(4, 10, 22, 0.6); }
+.editor form { display: grid; gap: 1rem; }
+.editor h2 { font-size: 1.5rem; }
+.picture { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; }
+.picture img, .picture .empty { width: 160px; height: 100px; border-radius: 0.6rem; }
+.admin input[type="file"] { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; opacity: 0; }
+.picture .btn:focus-within { outline: 3px solid #8b93ff; outline-offset: 3px; }
+@media (max-width: 700px) {
+  .rows li { grid-template-columns: 96px 1fr; }
+  .rows .actions { grid-column: 1 / -1; }
+}

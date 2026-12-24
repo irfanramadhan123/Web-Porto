@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { works } from "../data.js";
 import { calm } from "../utils.js";
 import Icon from "./Icon.jsx";
 import Polaroids from "./Polaroids.jsx";
 import Reveal from "./Reveal.jsx";
 import WorkCard, { albumOf } from "./WorkCard.jsx";
 
-const names = Object.keys(works);
+const names = ["Proyek", "Kepanitiaan", "Sertifikat"];
 // Halaman utama hanya menampilkan beberapa proyek teratas, sisanya di proyek.html
 const featured = 4;
 
@@ -52,7 +51,7 @@ function Carousel({ items, label, onOpenPhoto }) {
     checkEdge();
     window.addEventListener("resize", checkEdge);
     return () => window.removeEventListener("resize", checkEdge);
-  }, []);
+  }, [items.length]);
 
   const slide = (left) => track.current.scrollBy({ left, behavior: calm ? "auto" : "smooth" });
   const open = (work) => onOpenPhoto(albumOf(items, work, track.current));
@@ -62,7 +61,7 @@ function Carousel({ items, label, onOpenPhoto }) {
       <button className="arrow prev" type="button" aria-label="Geser ke kiri" hidden={edge.start} onClick={() => slide(-370)}><Icon name="left" /></button>
       <div className="track" tabIndex={0} ref={track} onScroll={checkEdge}>
         {items.map((work, index) => (
-          <WorkCard key={work.title} work={work} index={index} onOpen={open} />
+          <WorkCard key={work.id ?? work.title} work={work} index={index} onOpen={open} />
         ))}
       </div>
       <button className="arrow next" type="button" aria-label="Geser ke kanan" hidden={edge.end} onClick={() => slide(370)}><Icon name="right" /></button>
@@ -70,7 +69,7 @@ function Carousel({ items, label, onOpenPhoto }) {
   );
 }
 
-export default function Portfolio({ tab, onTab, onOpenPhoto }) {
+export default function Portfolio({ works, tab, onTab, onOpenPhoto }) {
   const isProject = tab === "Proyek";
   const items = isProject ? works[tab].slice(0, featured) : works[tab];
   return (
