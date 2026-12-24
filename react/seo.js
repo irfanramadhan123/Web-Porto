@@ -7,7 +7,8 @@ const name = "Muhammad Irfan Ramadhan";
 const title = `${name} | Portofolio`;
 const about = `Portofolio ${name}, mahasiswa Teknik Informatika Institut Teknologi Sumatera (ITERA) angkatan 2024. Berisi proyek, pengalaman organisasi, kepanitiaan, dan sertifikat.`;
 
-const line = (item) => `${item.title} (${item.year ?? item.meta}): ${item.text}`;
+const detail = (item) => (item.role ? `${item.text} Peran: ${item.role}` : item.text);
+const line = (item) => `${item.title} (${item.year ?? item.meta}): ${detail(item)}`;
 const groups = [
   ["Pendidikan", education],
   ["Pengalaman", experience],
@@ -33,7 +34,7 @@ const llms = `# ${name}
 
 ${groups.map(([label, items]) => `## ${label}
 
-${items.map((item) => (item.url ? `- [${item.title}](${item.url}): ${item.text} Teknologi: ${item.meta}.` : `- ${line(item)}`)).join("\n")}`).join("\n\n")}
+${items.map((item) => (item.url ? `- [${item.title}](${item.site ?? item.url}): ${detail(item)} Teknologi: ${item.meta}. Kode: ${item.url}` : `- ${line(item)}`)).join("\n")}`).join("\n\n")}
 
 ## Keahlian
 

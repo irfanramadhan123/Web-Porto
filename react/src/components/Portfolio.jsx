@@ -73,7 +73,13 @@ function Carousel({ items, label, onOpenPhoto }) {
               <span className="year">{work.meta}</span>
               <h3>{work.title}</h3>
               <p>{work.text}</p>
-              {work.url && <a href={work.url} target="_blank" rel="noopener">Lihat di GitHub</a>}
+              {work.role && <p className="role"><strong>Peran saya:</strong> {work.role}</p>}
+              {(work.site || work.url) && (
+                <p className="links">
+                  {work.site && <a href={work.site} target="_blank" rel="noopener" aria-label={`Buka situs ${work.title}`}>Buka situs</a>}
+                  {work.url && <a href={work.url} target="_blank" rel="noopener" aria-label={`Lihat kode ${work.title} di GitHub`}>Lihat kode</a>}
+                </p>
+              )}
             </div>
           </article>
         ))}

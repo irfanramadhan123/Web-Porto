@@ -24,7 +24,13 @@ export const experience = [
 ];
 
 export const works = {
+  // role: bagian yang dikerjakan sendiri, url: kode di GitHub, site: situs yang sudah online
   Proyek: [
+    { img: "proyek/anak-ambis", title: "Anak Ambis", meta: "Next.js", text: "Rumah induk sembilan proyek yang dibangun bersama tim beranggotakan tujuh orang.", role: "Membuat situsnya, dari filter proyek dan kartu anggota sampai animasi monster.", url: "https://github.com/ANAK-AMBIS/ANAK-AMBIS", site: "https://anakambis.my.id" },
+    { img: "proyek/balamwifi", title: "BalamWiFi", meta: "Next.js, Express, Kotlin", text: "Direktori tempat dengan WiFi publik di Bandar Lampung, lengkap dengan laporan kecepatan dan ulasan.", role: "Merapikan tampilan web: navbar HP, kartu dan detail tempat, serta halaman tes kecepatan.", url: "https://github.com/ANAK-AMBIS/LampungWifi", site: "https://balamwifi.my.id" },
+    { img: "proyek/umkm-way-huwi", title: "Panel UMKM Way Huwi", meta: "Next.js, PostgreSQL", text: "Direktori UMKM Dusun 6 Desa Way Huwi, sekaligus panel data usaha dan iuran bulanan.", role: "Membuat halaman publik direktori, menata ulang panel admin, dan menyeragamkan desain.", url: "https://github.com/ANAK-AMBIS/Kapita-Selekta", site: "https://kapita-selekta-mu.vercel.app" },
+    { img: "proyek/ambisrouter", title: "AmbisRouter", meta: "Rust, Svelte", text: "Satu alamat API untuk banyak provider AI, dijalankan sendiri lengkap dengan dashboard.", role: "Merancang halaman Usage dengan visual tata surya dan halaman Keamanan di dashboard.", url: "https://github.com/ANAK-AMBIS/AmbisRouter" },
+    { img: "proyek/we-are-haji", title: "We Are HAJI", meta: "Next.js, TypeScript", text: "Halaman perkenalan tim HAJI: Hanung, Arfa, Jeremi, dan Irfan.", role: "Membuat dan mengisi halaman profil saya di situs tim.", url: "https://github.com/ANAK-AMBIS/WE-ARE-HAJI", site: "https://we-are-haji.vercel.app" },
     { img: "proyek/uangku", title: "Uangku", meta: "React, Express, PostgreSQL", text: "Pencatatan keuangan pribadi dengan grafik interaktif, anggaran, dan target tabungan.", url: "https://github.com/irfanramadhan123/Pencatatan_Keuangan" },
     { img: "proyek/pippiyy", title: "Pippiyy", meta: "Next.js, React", text: "Kado ulang tahun digital dengan amplop interaktif, dinding polaroid, dan musik latar.", url: "https://github.com/irfanramadhan123/pippiyy" },
   ],

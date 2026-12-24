@@ -157,7 +157,10 @@ body.light .nav { background: rgba(255, 255, 255, 0.88); color: #0f2540; border-
 .work div { padding: 1.2rem 1.3rem 1.4rem; }
 .work h3 { font-size: 1.2rem; margin: 0.2rem 0; }
 .work p { color: var(--muted); font-size: 0.98rem; }
-.work a { display: inline-block; margin-top: 0.7rem; color: var(--bright); font-weight: 700; }
+.work a { color: var(--bright); font-weight: 700; }
+.work .role { margin-top: 0.6rem; }
+.work .role strong { color: var(--text); }
+.work .links { display: flex; gap: 1.2rem; margin-top: 0.7rem; }
 .arrow { position: absolute; display: grid; place-items: center; padding: 0; z-index: 2; top: 110px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.7rem; line-height: 1; box-shadow: 0 8px 18px rgba(15, 37, 64, 0.25); }
 .prev { left: -18px; }
 .next { right: -18px; }
