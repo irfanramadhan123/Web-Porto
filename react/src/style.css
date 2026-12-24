@@ -147,7 +147,7 @@ body.light .nav { background: rgba(255, 255, 255, 0.88); color: #0f2540; border-
 .folder:is(:hover, :focus-visible) img:nth-of-type(3) { transform: translateY(-86px); }
 
 .marquee { overflow: hidden; margin-top: 5rem; padding: 1rem 0 5rem; -webkit-mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent); }
-.marquee div { display: flex; width: max-content; animation: slide 26s linear infinite; }
+.marquee div { display: flex; width: max-content; animation: slide 38s linear infinite; }
 .marquee span { margin-right: 1rem; padding: 0.55rem 1.4rem; border: 1px solid var(--line); border-radius: 99px; background: var(--card); font-weight: 700; }
 @keyframes slide { to { transform: translateX(-50%); } }
 

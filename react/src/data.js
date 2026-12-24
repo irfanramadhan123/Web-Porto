@@ -52,7 +52,7 @@ export const works = {
   ],
 };
 
-export const skills = ["C++", "Python", "HTML", "CSS", "React JS", "Figma", "Canva"];
+export const skills = ["C++", "Python", "HTML", "CSS", "JavaScript", "React JS", "Next.js", "PostgreSQL", "Figma", "Canva"];
 
 // x dan y: posisi dalam persen, angle: kemiringan, speed: kecepatan parallax
 export const polaroids = [
