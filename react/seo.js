@@ -34,7 +34,7 @@ const llms = `# ${name}
 
 ${groups.map(([label, items]) => `## ${label}
 
-${items.map((item) => (item.url ? `- [${item.title}](${item.site ?? item.url}): ${detail(item)} Teknologi: ${item.meta}. Kode: ${item.url}` : `- ${line(item)}`)).join("\n")}`).join("\n\n")}
+${items.map((item) => (item.site || item.url ? `- [${item.title}](${item.site ?? item.url}): ${detail(item)} Teknologi: ${item.meta}.${item.url ? ` Kode: ${item.url}` : ""}` : `- ${line(item)}`)).join("\n")}`).join("\n\n")}
 
 ## Keahlian
 
@@ -85,7 +85,7 @@ const plain = `<noscript>
       <h1>${name}</h1>
       <p>${escape(about)}</p>
       ${groups.map(([label, items]) => `<h2>${label}</h2>
-      <ul>${items.map((item) => `<li>${escape(line(item))}${item.url ? ` <a href="${item.url}">GitHub</a>` : ""}</li>`).join("")}</ul>`).join("\n      ")}
+      <ul>${items.map((item) => `<li>${escape(line(item))}${item.site ? ` <a href="${item.site}">Situs</a>` : ""}${item.url ? ` <a href="${item.url}">GitHub</a>` : ""}</li>`).join("")}</ul>`).join("\n      ")}
       <h2>Keahlian</h2>
       <p>${escape(skills.join(", "))}</p>
       <p><a href="./resume.pdf">CV</a> ${socials.map((item) => `<a href="${item.url}">${item.name}</a>`).join(" ")}</p>
