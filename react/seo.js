@@ -25,6 +25,7 @@ Sitemap: ${site}sitemap.xml
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${site}</loc></url>
+  <url><loc>${site}proyek.html</loc></url>
 </urlset>
 `;
 
@@ -43,6 +44,7 @@ ${skills.join(", ")}
 ## Tautan
 
 - [Website](${site}): Halaman utama portofolio
+- [Semua Proyek](${site}proyek.html): Daftar lengkap proyek
 - [CV](${site}resume.pdf): Resume dalam format PDF
 ${socials.map((item) => `- [${item.name}](${item.url})`).join("\n")}
 `;
@@ -80,21 +82,43 @@ const head = `<title>${title}</title>
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">${JSON.stringify(person).replace(/</g, "\\u003c")}</script>`;
 
+const list = (items) => `<ul>${items.map((item) => `<li>${escape(line(item))}${item.site ? ` <a href="${item.site}">Situs</a>` : ""}${item.url ? ` <a href="${item.url}">GitHub</a>` : ""}</li>`).join("")}</ul>`;
+
 // Isi untuk pembaca yang tidak menjalankan JavaScript, termasuk banyak crawler AI
 const plain = `<noscript>
       <h1>${name}</h1>
       <p>${escape(about)}</p>
       ${groups.map(([label, items]) => `<h2>${label}</h2>
-      <ul>${items.map((item) => `<li>${escape(line(item))}${item.site ? ` <a href="${item.site}">Situs</a>` : ""}${item.url ? ` <a href="${item.url}">GitHub</a>` : ""}</li>`).join("")}</ul>`).join("\n      ")}
+      ${list(items)}`).join("\n      ")}
       <h2>Keahlian</h2>
       <p>${escape(skills.join(", "))}</p>
       <p><a href="./resume.pdf">CV</a> ${socials.map((item) => `<a href="${item.url}">${item.name}</a>`).join(" ")}</p>
     </noscript>`;
 
+// Halaman semua proyek
+const projectsTitle = `Semua Proyek | ${name}`;
+const projectsAbout = `Daftar lengkap proyek yang dikerjakan ${name}, sendiri maupun bersama tim, beserta peran dan teknologinya.`;
+const projectsHead = head
+  .slice(0, head.indexOf("\n    <script"))
+  .replaceAll(title, projectsTitle)
+  .replaceAll(escape(about), escape(projectsAbout))
+  .replaceAll(`"${site}"`, `"${site}proyek.html"`)
+  .replace('content="profile"', 'content="website"');
+const projectsPlain = `<noscript>
+      <h1>Semua Proyek</h1>
+      ${list(works.Proyek)}
+      <p><a href="./">Beranda</a></p>
+    </noscript>`;
+
 export default function seo() {
   return {
     name: "seo",
-    transformIndexHtml: (html) => html.replace("<!-- seo:head -->", () => head).replace("<!-- seo:isi -->", () => plain),
+    transformIndexHtml: (html, { path }) => {
+      const isProjects = path.endsWith("proyek.html");
+      return html
+        .replace("<!-- seo:head -->", () => (isProjects ? projectsHead : head))
+        .replace("<!-- seo:isi -->", () => (isProjects ? projectsPlain : plain));
+    },
     generateBundle() {
       for (const [fileName, source] of Object.entries({ "robots.txt": robots, "sitemap.xml": sitemap, "llms.txt": llms })) {
         this.emitFile({ type: "asset", fileName, source });

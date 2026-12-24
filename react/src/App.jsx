@@ -29,6 +29,12 @@ export default function App() {
     document.body.classList.toggle("light", light);
   }, [light]);
 
+  // Tautan seperti ./#portfolio dari halaman lain
+  useEffect(() => {
+    const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "instant" });
+  }, []);
+
   const openTab = (name) => {
     setTab(name);
     document.getElementById("portfolio").scrollIntoView();

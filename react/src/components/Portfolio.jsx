@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { image, works } from "../data.js";
+import { works } from "../data.js";
 import { calm } from "../utils.js";
 import Icon from "./Icon.jsx";
 import Polaroids from "./Polaroids.jsx";
 import Reveal from "./Reveal.jsx";
+import WorkCard, { albumOf } from "./WorkCard.jsx";
 
 const names = Object.keys(works);
+// Halaman utama hanya menampilkan beberapa proyek teratas, sisanya di proyek.html
+const featured = 4;
 
 function Tabs({ tab, onTab }) {
   const buttons = useRef({});
@@ -52,36 +55,14 @@ function Carousel({ items, label, onOpenPhoto }) {
   }, []);
 
   const slide = (left) => track.current.scrollBy({ left, behavior: calm ? "auto" : "smooth" });
-  // Karya tanpa foto menampilkan "Coming soon" dan tidak ikut di penampil foto
-  const photos = items.filter((work) => work.img);
-  const open = (work) => onOpenPhoto({ items: photos, index: photos.indexOf(work), thumbs: [...track.current.querySelectorAll(".shot img")] });
+  const open = (work) => onOpenPhoto(albumOf(items, work, track.current));
 
   return (
     <div className="carousel" role="tabpanel" aria-label={label}>
       <button className="arrow prev" type="button" aria-label="Geser ke kiri" hidden={edge.start} onClick={() => slide(-370)}><Icon name="left" /></button>
       <div className="track" tabIndex={0} ref={track} onScroll={checkEdge}>
         {items.map((work, index) => (
-          <article className="work" key={work.title} style={{ animationDelay: `${index * 70}ms` }}>
-            {work.img ? (
-              <button className="shot" type="button" aria-label={`Perbesar gambar ${work.title}`} onClick={() => open(work)}>
-                <img src={image(work.img)} alt="" />
-              </button>
-            ) : (
-              <div className="soon">Coming soon</div>
-            )}
-            <div>
-              <span className="year">{work.meta}</span>
-              <h3>{work.title}</h3>
-              <p>{work.text}</p>
-              {work.role && <p className="role"><strong>Peran saya:</strong> {work.role}</p>}
-              {(work.site || work.url) && (
-                <p className="links">
-                  {work.site && <a href={work.site} target="_blank" rel="noopener" aria-label={`Buka situs ${work.title}`}>Buka situs</a>}
-                  {work.url && <a href={work.url} target="_blank" rel="noopener" aria-label={`Lihat kode ${work.title} di GitHub`}>Lihat kode</a>}
-                </p>
-              )}
-            </div>
-          </article>
+          <WorkCard key={work.title} work={work} index={index} onOpen={open} />
         ))}
       </div>
       <button className="arrow next" type="button" aria-label="Geser ke kanan" hidden={edge.end} onClick={() => slide(370)}><Icon name="right" /></button>
@@ -90,12 +71,15 @@ function Carousel({ items, label, onOpenPhoto }) {
 }
 
 export default function Portfolio({ tab, onTab, onOpenPhoto }) {
+  const isProject = tab === "Proyek";
+  const items = isProject ? works[tab].slice(0, featured) : works[tab];
   return (
     <section id="portfolio">
       <div className="wrap">
         <Reveal as="h2" className="big-title">Portfolio</Reveal>
         <Tabs tab={tab} onTab={onTab} />
-        <Carousel key={tab} items={works[tab]} label={tab} onOpenPhoto={onOpenPhoto} />
+        <Carousel key={tab} items={items} label={tab} onOpenPhoto={onOpenPhoto} />
+        {isProject && <p className="see-all"><a className="btn" href="./proyek.html">Lihat semua proyek ({works.Proyek.length})</a></p>}
       </div>
       <Polaroids onOpenPhoto={onOpenPhoto} />
     </section>
