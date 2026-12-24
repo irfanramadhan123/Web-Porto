@@ -15,6 +15,7 @@ function Photo({ name, alt }) {
 export default function Hero() {
   const hero = useRef(null);
   const title = useRef(null);
+  const intro = useRef(null);
 
   // Hero diam selama digulir: foto mendekat, nama mengecil dan tenggelam di balik gunung
   useEffect(() => {
@@ -33,6 +34,7 @@ export default function Hero() {
       title.current.style.transform = `translateY(${p * height * 0.46}px) scale(${1 - p * 0.55})`;
       stage.style.setProperty("--dark", Math.max(0, (p - 0.55) / 0.45) * 0.55);
       stage.style.setProperty("--hint", Math.max(0, 1 - p * 5));
+      intro.current.inert = p > 0.2; // sudah pudar, jangan bisa diklik
     };
     const queue = onFrame(update);
     const move = (event) => {
@@ -60,6 +62,10 @@ export default function Hero() {
       </h1>
       {/* Gunung dan orang tanpa langit, supaya nama tenggelam di balik gunung saat digulir */}
       <Photo name="-depan" alt="" />
+      <div className="hero-intro" ref={intro}>
+        <p>Mahasiswa Teknik Informatika ITERA</p>
+        <a className="btn" href="#portfolio">Lihat Proyek</a>
+      </div>
       <a className="scroll-hint" href="#about">
         Gulir ke bawah<span aria-hidden="true">↓</span>
       </a>

@@ -75,7 +75,7 @@ export default function Portfolio({ works, tab, onTab, onOpenPhoto }) {
   return (
     <section id="portfolio">
       <div className="wrap">
-        <Reveal as="h2" className="big-title">Portfolio</Reveal>
+        <Reveal as="h2" className="big-title">Portofolio</Reveal>
         <Tabs tab={tab} onTab={onTab} />
         <Carousel key={tab} items={items} label={tab} onOpenPhoto={onOpenPhoto} />
         {isProject && <p className="see-all"><a className="btn" href="./proyek">Lihat semua proyek ({works.Proyek.length})</a></p>}

@@ -12,9 +12,10 @@ export default function Navbar({ active }) {
       setPill({ left: link.offsetLeft, width: link.offsetWidth });
     };
     place();
-    document.fonts.ready.then(place);
-    window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
+    // Ukur ulang saat font selesai dimuat atau ukuran layar berubah
+    const observer = new ResizeObserver(place);
+    links.current.forEach((link) => observer.observe(link));
+    return () => observer.disconnect();
   }, [active]);
 
   // Mata robot mengikuti kursor

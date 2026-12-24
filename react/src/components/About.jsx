@@ -27,7 +27,7 @@ export default function About({ content, onOpenTab }) {
   const { education, experience, works } = content;
   return (
     <section id="about" className="wrap">
-      <Reveal as="h2" className="big-title">About Me</Reveal>
+      <Reveal as="h2" className="big-title">Tentang Saya</Reveal>
       <div className="intro">
         <Reveal className="intro-name">
           <p className="hi">Hai, saya</p>

@@ -8,10 +8,10 @@ export const image = (name) => name.startsWith("/") ? name : `${base}images/${na
 export const resumeUrl = `${base}resume.pdf`;
 
 export const sections = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "portfolio", label: "Portfolio" },
-  { id: "contact", label: "Contact" },
+  { id: "home", label: "Beranda" },
+  { id: "about", label: "Tentang" },
+  { id: "portfolio", label: "Portofolio" },
+  { id: "contact", label: "Kontak" },
 ];
 
 export const education = [
